@@ -167,3 +167,5 @@ No mutations to the store have been made.
 - 2026-12-02 | Shopify MCP | themeDuplicate live -> "PawGuard – working copy 12" gid://shopify/OnlineStoreTheme/193515422024 | OK
 - 2026-12-02 | theme_bash + theme_commit 49f2a6cf | working copy 12 | pg-sale-bar: start_utc setting + progress fill; pg-product-hero: offer bar + row (offer_bar_label/right settings); pawguard.css red offer styles; header-group start_utc; index.json pg_hero btn1_label "Shop Cyber Week deals" | MD5 identical to repo
 - 2026-12-02 | Test (Playwright, working copy 12) | offer box red, bar 1% (real), "Ends Sunday midnight ET", countdown red; home button "Shop Cyber Week deals" -> /products/parasite-cleanse-drops-pawguard; 0 JS errors
+- 2026-12-02 | Owner | sale actually started 19 Nov 12:00 -> start_utc 2026-11-19T17:00:00Z (12:00 New York, EST)
+- 2026-12-02 | theme_bash + theme_commit a259c2a8 | working copy 12 193515422024 | header-group pg_sale start_utc 2026-11-19T17:00:00Z | Playwright: bar 76% "of the sale time is gone", countdown 4d 05:42
