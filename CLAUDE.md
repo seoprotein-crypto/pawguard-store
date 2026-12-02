@@ -5,7 +5,7 @@
 - Plan: Basic · Currency: USD (store default) · Timezone: EET · Business country: Bulgaria · Selling market: United States
 - Target custom domain: paw-guard.com (registered at Namecheap)
 - LIVE PRODUCT: "Parasite Cleanse Drops" gid://shopify/Product/10855491502408 (handle parasite-cleanse-drops-pawguard, created by owner 2026-11-21). The old one (10484819263816, handle parasite-cleanse-drops) is DRAFT; /products/parasite-cleanse-drops redirects to the new handle.
-- Bundles (Cyber Week, 2026-12-02): 1 Bottle $49.99 (cmp $69.99) · "Buy 2, Get 1 FREE" = 3 bottles $98.99 (cmp $209.97) · "Buy 3, Get 2 FREE" = 5 bottles $148.99 (cmp $349.95). Subscription plans live in the Shopify Subscriptions app (not editable via our API).
+- Bundles (Cyber Week, 2026-12-02): 1 Bottle $49.99 (cmp $69.99) · "Buy 2, Get 1 FREE" = 3 bottles $98.99 (cmp $209.97) · "Buy 3, Get 2 FREE" = 5 bottles $148.99 (cmp $349.95). Subscription plans live in the Shopify Subscriptions app (not editable via our API); owner keeps them as is (1 bottle monthly, middle bundle every 2 months, largest every 3 months). Sale ends 2026-12-07T05:00:00Z; scheduled task trig_015azPQ8P75u6GcGwDaCYFhM restores pre-sale names/prices (2 Bottles $89.99/$139.98, 3 Bottles $119.99/$209.97).
 - Live theme (owner published): "PawGuard – working copy 10" (gid://shopify/OnlineStoreTheme/192713032008), role MAIN.
 - Working copy for edits: "PawGuard – working copy 11" (gid://shopify/OnlineStoreTheme/193513750856) — Cyber Week sale bar (section pg-sale-bar in header group, end_utc setting), offer box + "You save X%" in pg-product-hero.
 - "PawGuard – 2 bottles default" (192504430920): extra duplicate, not used (safe to delete if owner wants).

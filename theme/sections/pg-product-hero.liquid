@@ -131,7 +131,8 @@
               data-plan-id="{{ plan_id }}"
               data-plan-price="{{ plan_price }}">
               <input type="radio" name="pg-bundle-{{ section.id }}" value="{{ variant.id }}" {% if variant.id == current_variant.id %}checked{% endif %}>
-              {%- if tag != blank -%}<span class="pg-bundle__tag">{{ tag }}</span>{%- endif -%}
+              {%- if forloop.index == 2 and section.settings.sale_tag_2 != blank -%}<span class="pg-bundle__tag" data-pg-sale-only hidden>{{ section.settings.sale_tag_2 }}</span>{%- endif -%}
+              {%- if tag != blank -%}<span class="pg-bundle__tag{% if forloop.index == 2 and section.settings.sale_tag_2 != blank %} pg-tag-regular{% endif %}">{{ tag }}</span>{%- endif -%}
               <span class="pg-bundle__img">
                 {%- if vimg != blank -%}
                   <img src="{{ vimg | image_url: width: 160 }}" alt="" width="56" height="56" loading="lazy">
@@ -237,6 +238,7 @@
     { "type": "text", "id": "tag_2", "label": "Bundle 2 tag", "default": "Most Popular" },
     { "type": "text", "id": "tag_3", "label": "Bundle 3 tag", "default": "Best Value" },
     { "type": "text", "id": "sub_1", "label": "Bundle 1 small line", "default": "1-Month Supply" },
+    { "type": "text", "id": "sale_tag_2", "label": "Bundle 2 tag during the sale", "info": "Replaces the normal tag while the sale countdown runs." },
     { "type": "checkbox", "id": "show_savings", "label": "Show 'You save X%' under bundles 2 and 3", "default": true },
     { "type": "checkbox", "id": "offer_enabled", "label": "Show sale offer box (only while the sale bar countdown is running)", "default": true },
     { "type": "text", "id": "offer_pill", "label": "Offer box pill", "default": "Cyber Week offer" },
