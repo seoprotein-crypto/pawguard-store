@@ -94,6 +94,8 @@
             {%- if section.settings.offer_pill != blank -%}<span class="pg-offer__pill">{{ section.settings.offer_pill }}</span>{%- endif -%}
             <p class="pg-offer__title">{{ section.settings.offer_title }}</p>
             {%- if section.settings.offer_text != blank -%}<p class="pg-offer__text">{{ section.settings.offer_text }}</p>{%- endif -%}
+            <div class="pg-offer__bar" aria-hidden="true"><span data-pg-sale-progress></span></div>
+            <div class="pg-offer__row"><span><strong data-pg-sale-pct></strong> {{ section.settings.offer_bar_label }}</span><span class="pg-offer__hot">{{ section.settings.offer_bar_right }}</span></div>
             <p class="pg-offer__ends">{{ section.settings.offer_ends_label }} <strong data-pg-sale-countdown></strong></p>
           </div>
         {%- endif -%}
@@ -245,6 +247,8 @@
     { "type": "text", "id": "offer_title", "label": "Offer box title", "default": "Order now at the Cyber Week price" },
     { "type": "textarea", "id": "offer_text", "label": "Offer box text", "default": "Orders placed today ship the next business day at the Cyber Week price. When the countdown ends, so does the offer." },
     { "type": "text", "id": "offer_ends_label", "label": "Offer box countdown label", "default": "Offer ends in" },
+    { "type": "text", "id": "offer_bar_label", "label": "Offer bar text (after the %)", "default": "of the sale time is gone" },
+    { "type": "text", "id": "offer_bar_right", "label": "Offer bar right text", "default": "Ends Sunday midnight ET" },
     { "type": "image_picker", "id": "bundle_img_1", "label": "Bundle 1 thumbnail" },
     { "type": "image_picker", "id": "bundle_img_2", "label": "Bundle 2 thumbnail" },
     { "type": "image_picker", "id": "bundle_img_3", "label": "Bundle 3 thumbnail" },

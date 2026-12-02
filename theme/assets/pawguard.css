@@ -190,3 +190,15 @@
 .pg-offer__ends strong{font-variant-numeric:tabular-nums;color:#1f5c3f}
 /* sale-only bundle tag swap */
 html.pg-sale-on .pg-tag-regular{display:none}
+/* sale offer box: red accent + time progress bar */
+.pg-offer{background:#fbf5ee;border-color:#f0dcc8}
+.pg-offer__pill{background:#c8432b}
+.pg-offer__pill:before{background:#fff}
+.pg-offer__title{color:#1d2b24}
+.pg-offer__bar{position:relative;height:10px;border-radius:999px;background:#f3d9d2;margin:12px 0 8px;overflow:visible}
+.pg-offer__bar span{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:#c8432b;transition:width .4s}
+.pg-offer__bar span:after{content:"";position:absolute;right:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#c8432b;border:3px solid #fff;box-shadow:0 0 0 1px #c8432b}
+.pg-offer__row{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:0 0 8px;color:#1d2b24}
+.pg-offer__row strong{font-variant-numeric:tabular-nums}
+.pg-offer__hot{color:#c8432b;font-weight:700;text-align:right}
+.pg-offer__ends strong{color:#c8432b}

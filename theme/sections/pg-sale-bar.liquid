@@ -28,7 +28,7 @@
     .pgsb__sep{font-size:14px;padding-top:4px}
   }
 </style>
-<div class="pgsb" data-pg-sale-bar data-end="{{ section.settings.end_utc | escape }}" data-tonight="{{ section.settings.ends_tonight | escape }}" data-soon="{{ section.settings.ends_in | escape }}" hidden>
+<div class="pgsb" data-pg-sale-bar data-start="{{ section.settings.start_utc | escape }}" data-end="{{ section.settings.end_utc | escape }}" data-tonight="{{ section.settings.ends_tonight | escape }}" data-soon="{{ section.settings.ends_in | escape }}" hidden>
   <div class="pgsb__in">
     <a class="pgsb__l" href="{{ section.settings.link | default: '/products/parasite-cleanse-drops-pawguard' }}">
       <span class="pgsb__t">{{ section.settings.title }}</span>
@@ -55,6 +55,7 @@
   var end = Date.parse(bar.getAttribute('data-end'));
   if (isNaN(end)) return;
   window.PG_SALE_END = end;
+  var start = Date.parse(bar.getAttribute('data-start'));
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function tick() {
     var left = end - Date.now();
@@ -77,6 +78,11 @@
     bar.querySelector('[data-pgsb-m]').textContent = pad(m);
     bar.querySelector('[data-pgsb-s]').textContent = pad(sec);
     bar.querySelector('[data-pgsb-ends]').textContent = left < 86400000 ? bar.getAttribute('data-tonight') : bar.getAttribute('data-soon');
+    if (!isNaN(start) && end > start) {
+      var pct = Math.max(1, Math.min(99, Math.round((Date.now() - start) / (end - start) * 100)));
+      document.querySelectorAll('[data-pg-sale-progress]').forEach(function (el) { el.style.width = pct + '%'; });
+      document.querySelectorAll('[data-pg-sale-pct]').forEach(function (el) { el.textContent = pct + '%'; });
+    }
     document.querySelectorAll('[data-pg-sale-countdown]').forEach(function (el) {
       el.textContent = (showD ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(sec);
     });
@@ -93,6 +99,7 @@
   "class": "pg-sale-bar-section",
   "settings": [
     { "type": "checkbox", "id": "enabled", "label": "Show the sale bar", "default": true },
+    { "type": "text", "id": "start_utc", "label": "Sale started at (UTC)", "info": "Used for the progress bar: how much of the sale time has passed." },
     { "type": "text", "id": "end_utc", "label": "Sale ends at (UTC, e.g. 2026-12-07T04:59:00Z)", "info": "The bar counts down to this real time and disappears afterwards. 23:59 US Eastern = 04:59 UTC the next day." },
     { "type": "text", "id": "title", "label": "Title", "default": "Cyber Week Sale" },
     { "type": "text", "id": "pill", "label": "Pill text", "default": "Up to 53% off" },
