@@ -4,10 +4,12 @@
 - Store: mwnyhj-kk.myshopify.com ("My Store"), owner login seoprotein@gmail.com
 - Plan: Basic · Currency: USD (store default) · Timezone: EET · Business country: Bulgaria · Selling market: United States
 - Target custom domain: paw-guard.com (registered at Namecheap)
-- Live theme (owner published 2026-11-17): "PawGuard – working copy 9" (gid://shopify/OnlineStoreTheme/192705724744), role MAIN — quiz pages live.
-- Working copy for edits: "PawGuard – working copy 10" (gid://shopify/OnlineStoreTheme/192713032008) — quiz pages: tidy review fold (2x2 cards + square 3x3 photo grid), image slot in signs results panel.
+- LIVE PRODUCT: "Parasite Cleanse Drops" gid://shopify/Product/10855491502408 (handle parasite-cleanse-drops-pawguard, created by owner 2026-11-21). The old one (10484819263816, handle parasite-cleanse-drops) is DRAFT; /products/parasite-cleanse-drops redirects to the new handle.
+- Bundles (Cyber Week, 2026-12-02): 1 Bottle $49.99 (cmp $69.99) · "Buy 2, Get 1 FREE" = 3 bottles $98.99 (cmp $209.97) · "Buy 3, Get 2 FREE" = 5 bottles $148.99 (cmp $349.95). Subscription plans live in the Shopify Subscriptions app (not editable via our API).
+- Live theme (owner published): "PawGuard – working copy 10" (gid://shopify/OnlineStoreTheme/192713032008), role MAIN.
+- Working copy for edits: "PawGuard – working copy 11" (gid://shopify/OnlineStoreTheme/193513750856) — Cyber Week sale bar (section pg-sale-bar in header group, end_utc setting), offer box + "You save X%" in pg-product-hero.
 - "PawGuard – 2 bottles default" (192504430920): extra duplicate, not used (safe to delete if owner wants).
-- Older backups: "PawGuard – working copy 8" (192703430984), "PawGuard – working copy 7" (192596836680), "PawGuard – working copy 6" (192537559368), "Horizon" (192234422600).
+- Older backups: "PawGuard – working copy 9" (192705724744), "PawGuard – working copy 8" (192703430984), "Horizon" (192234422600).
 - Gotcha: duplicated themes' JSON templates start with a /* */ comment -> strip it before jq (awk) or jq fails and you write an empty file.
 
 ## Always-do rules (updated 2026-11-13 by owner: "work on the live store from now on, don't ask for approval")

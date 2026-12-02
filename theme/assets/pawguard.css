@@ -179,3 +179,12 @@
 .pg-notice__text{margin-top:6px!important;font-size:14px;line-height:1.5;color:#1d2b24}
 .pg-notice__link{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#1f5c3f;text-decoration:underline;cursor:pointer;text-align:left}
 .pg-notice__ps{margin-top:6px!important;font-size:13px;font-weight:600;color:#5d6b64}
+/* sale offer box (shown only while the sale bar countdown runs) */
+.pg-offer{background:#f8f4ec;border:1px solid #eadfcd;border-radius:14px;padding:16px 18px;margin:0 0 18px}
+.pg-offer[hidden]{display:none}
+.pg-offer__pill{display:inline-flex;align-items:center;gap:6px;background:#1f5c3f;color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.pg-offer__pill:before{content:"";width:6px;height:6px;border-radius:50%;background:#cfe9da}
+.pg-offer__title{font-weight:800;font-size:18px;margin:8px 0 4px;color:#173f2d}
+.pg-offer__text{font-size:14px;color:#5d6b64;margin:0 0 8px;line-height:1.5}
+.pg-offer__ends{font-size:14px;color:#1d2b24;margin:0}
+.pg-offer__ends strong{font-variant-numeric:tabular-nums;color:#1f5c3f}

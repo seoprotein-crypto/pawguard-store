@@ -89,6 +89,14 @@
         {%- if section.settings.go_to_checkout -%}<input type="hidden" name="return_to" value="/checkout">{%- endif -%}
         <input type="hidden" name="selling_plan" value="" data-plan-input disabled>
 
+        {%- if section.settings.offer_enabled -%}
+          <div class="pg-offer" data-pg-sale-only hidden>
+            {%- if section.settings.offer_pill != blank -%}<span class="pg-offer__pill">{{ section.settings.offer_pill }}</span>{%- endif -%}
+            <p class="pg-offer__title">{{ section.settings.offer_title }}</p>
+            {%- if section.settings.offer_text != blank -%}<p class="pg-offer__text">{{ section.settings.offer_text }}</p>{%- endif -%}
+            <p class="pg-offer__ends">{{ section.settings.offer_ends_label }} <strong data-pg-sale-countdown></strong></p>
+          </div>
+        {%- endif -%}
         <h2 class="pg-h3">Choose your bundle:</h2>
         <div class="pg-bundles" role="radiogroup" aria-label="Choose your bundle">
           {%- for variant in product.variants -%}
@@ -133,7 +141,17 @@
               </span>
               <span class="pg-bundle__text">
                 <strong>{{ variant.title }}</strong>
-                <small>{{ supply }}</small>
+                {%- liquid
+                  assign sub_text = supply
+                  if forloop.index == 1 and section.settings.sub_1 != blank
+                    assign sub_text = section.settings.sub_1
+                  endif
+                  if section.settings.show_savings and forloop.index > 1 and variant.compare_at_price > variant.price
+                    assign save_pct = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round
+                    assign sub_text = 'You save ' | append: save_pct | append: '%'
+                  endif
+                -%}
+                <small>{{ sub_text }}</small>
               </span>
               <span class="pg-bundle__price">
                 <strong data-bundle-price>{{ variant.price | money }}</strong>
@@ -218,6 +236,13 @@
     { "type": "text", "id": "tag_1", "label": "Bundle 1 tag" },
     { "type": "text", "id": "tag_2", "label": "Bundle 2 tag", "default": "Most Popular" },
     { "type": "text", "id": "tag_3", "label": "Bundle 3 tag", "default": "Best Value" },
+    { "type": "text", "id": "sub_1", "label": "Bundle 1 small line", "default": "1-Month Supply" },
+    { "type": "checkbox", "id": "show_savings", "label": "Show 'You save X%' under bundles 2 and 3", "default": true },
+    { "type": "checkbox", "id": "offer_enabled", "label": "Show sale offer box (only while the sale bar countdown is running)", "default": true },
+    { "type": "text", "id": "offer_pill", "label": "Offer box pill", "default": "Cyber Week offer" },
+    { "type": "text", "id": "offer_title", "label": "Offer box title", "default": "Order now at the Cyber Week price" },
+    { "type": "textarea", "id": "offer_text", "label": "Offer box text", "default": "Orders placed today ship the next business day at the Cyber Week price. When the countdown ends, so does the offer." },
+    { "type": "text", "id": "offer_ends_label", "label": "Offer box countdown label", "default": "Offer ends in" },
     { "type": "image_picker", "id": "bundle_img_1", "label": "Bundle 1 thumbnail" },
     { "type": "image_picker", "id": "bundle_img_2", "label": "Bundle 2 thumbnail" },
     { "type": "image_picker", "id": "bundle_img_3", "label": "Bundle 3 thumbnail" },

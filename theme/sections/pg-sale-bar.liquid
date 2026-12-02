@@ -1,0 +1,105 @@
+{%- comment -%}
+  PawGuard campaign bar (e.g. Cyber Week): title, pill, countdown to a REAL end time.
+  The bar (and any [data-pg-sale-only] element on the page) hides itself once the end time has passed,
+  so the countdown never resets or restarts. Set the end time in the theme editor (UTC, ISO format).
+{%- endcomment -%}
+{%- if section.settings.enabled and section.settings.end_utc != blank -%}
+<style>
+  .pgsb{background:linear-gradient(90deg,#10201a 0%,#173f2d 60%,#24684a 100%);color:#fff;font-family:inherit}
+  .pgsb[hidden]{display:none}
+  html.pg-sale-on .announcement-bar{display:none}
+  .pgsb__in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .pgsb__l{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#fff}
+  .pgsb__t{font-weight:900;font-size:20px;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+  .pgsb__pill{align-self:flex-start;background:#cfe9da;color:#173f2d;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 12px}
+  .pgsb__r{display:flex;align-items:center;gap:14px}
+  .pgsb__ends{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+  .pgsb__cd{display:flex;align-items:flex-start;gap:6px}
+  .pgsb__u{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .pgsb__n{min-width:44px;padding:6px 6px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(255,255,255,.08);font-weight:700;font-size:20px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.15}
+  .pgsb__lab{font-size:9px;letter-spacing:.14em;opacity:.7}
+  .pgsb__sep{font-weight:700;font-size:18px;padding-top:6px;opacity:.7}
+  @media (max-width:749px){
+    .pgsb__in{padding:8px 14px;gap:10px}
+    .pgsb__t{font-size:15px}
+    .pgsb__pill{font-size:11px;padding:2px 9px}
+    .pgsb__ends{display:none}
+    .pgsb__n{min-width:34px;font-size:16px;padding:4px}
+    .pgsb__sep{font-size:14px;padding-top:4px}
+  }
+</style>
+<div class="pgsb" data-pg-sale-bar data-end="{{ section.settings.end_utc | escape }}" data-tonight="{{ section.settings.ends_tonight | escape }}" data-soon="{{ section.settings.ends_in | escape }}" hidden>
+  <div class="pgsb__in">
+    <a class="pgsb__l" href="{{ section.settings.link | default: '/products/parasite-cleanse-drops-pawguard' }}">
+      <span class="pgsb__t">{{ section.settings.title }}</span>
+      {%- if section.settings.pill != blank -%}<span class="pgsb__pill">{{ section.settings.pill }}</span>{%- endif -%}
+    </a>
+    <div class="pgsb__r">
+      <span class="pgsb__ends" data-pgsb-ends>{{ section.settings.ends_in }}</span>
+      <div class="pgsb__cd" aria-label="Time left in the sale">
+        <span class="pgsb__u" data-pgsb-dwrap hidden><span class="pgsb__n" data-pgsb-d>0</span><span class="pgsb__lab">DAYS</span></span>
+        <span class="pgsb__sep" data-pgsb-dsep hidden>:</span>
+        <span class="pgsb__u"><span class="pgsb__n" data-pgsb-h>00</span><span class="pgsb__lab">HRS</span></span>
+        <span class="pgsb__sep">:</span>
+        <span class="pgsb__u"><span class="pgsb__n" data-pgsb-m>00</span><span class="pgsb__lab">MIN</span></span>
+        <span class="pgsb__sep">:</span>
+        <span class="pgsb__u"><span class="pgsb__n" data-pgsb-s>00</span><span class="pgsb__lab">SEC</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var bar = document.querySelector('[data-pg-sale-bar]');
+  if (!bar || bar.__pg) return; bar.__pg = true;
+  var end = Date.parse(bar.getAttribute('data-end'));
+  if (isNaN(end)) return;
+  window.PG_SALE_END = end;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var left = end - Date.now();
+    var saleEls = document.querySelectorAll('[data-pg-sale-only]');
+    if (left <= 0) {
+      bar.hidden = true;
+      document.documentElement.classList.remove('pg-sale-on');
+      saleEls.forEach(function (el) { el.hidden = true; });
+      return false;
+    }
+    bar.hidden = false;
+    document.documentElement.classList.add('pg-sale-on');
+    saleEls.forEach(function (el) { el.hidden = false; });
+    var s = Math.floor(left / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    var showD = d > 0;
+    bar.querySelector('[data-pgsb-dwrap]').hidden = !showD;
+    bar.querySelector('[data-pgsb-dsep]').hidden = !showD;
+    bar.querySelector('[data-pgsb-d]').textContent = d;
+    bar.querySelector('[data-pgsb-h]').textContent = pad(h);
+    bar.querySelector('[data-pgsb-m]').textContent = pad(m);
+    bar.querySelector('[data-pgsb-s]').textContent = pad(sec);
+    bar.querySelector('[data-pgsb-ends]').textContent = left < 86400000 ? bar.getAttribute('data-tonight') : bar.getAttribute('data-soon');
+    document.querySelectorAll('[data-pg-sale-countdown]').forEach(function (el) {
+      el.textContent = (showD ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(sec);
+    });
+    return true;
+  }
+  if (tick() !== false) { var t = setInterval(function () { if (tick() === false) clearInterval(t); }, 1000); }
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PawGuard sale bar",
+  "class": "pg-sale-bar-section",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show the sale bar", "default": true },
+    { "type": "text", "id": "end_utc", "label": "Sale ends at (UTC, e.g. 2026-12-07T04:59:00Z)", "info": "The bar counts down to this real time and disappears afterwards. 23:59 US Eastern = 04:59 UTC the next day." },
+    { "type": "text", "id": "title", "label": "Title", "default": "Cyber Week Sale" },
+    { "type": "text", "id": "pill", "label": "Pill text", "default": "Up to 53% off" },
+    { "type": "text", "id": "ends_in", "label": "Label when more than 24 hours are left", "default": "Ends in" },
+    { "type": "text", "id": "ends_tonight", "label": "Label in the last 24 hours", "default": "Ends tonight" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "PawGuard sale bar" }]
+}
+{% endschema %}

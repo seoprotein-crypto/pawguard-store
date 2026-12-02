@@ -235,8 +235,8 @@
 
   var TIER = {
     1: { label: 'Mild signs', line: 'A steady 30-day routine is a great place to start.' },
-    2: { label: 'Moderate signs', line: 'Two months gives the routine time to settle in — our most popular choice.' },
-    3: { label: 'Strong signs', line: 'The full 90-day routine is what we recommend for clear, recurring signs.' }
+    2: { label: 'Moderate signs', line: 'Buy 2, get 1 free gives you a 3-month supply, so the routine has time to settle in — our most popular choice.' },
+    3: { label: 'Strong signs', line: 'Buy 3, get 2 free covers the full 90-day routine and then some — what we recommend for clear, recurring signs.' }
   };
 
   function loading() {
