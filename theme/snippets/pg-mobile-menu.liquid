@@ -1,0 +1,116 @@
+{%- comment -%}
+  PawGuard mobile menu (rendered inside Horizon's header drawer on mobile).
+  Search · Cyber Week banner (only while the sale runs) · Shop card + product · Shop all · Help links · trust line.
+  Sale end = 2026-12-07T05:00:00Z (Dec 7 00:00 New York). After that the sale banner is not rendered / hides itself.
+{%- endcomment -%}
+{%- liquid
+  assign sale_end = 1796619600
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign product_url = '/products/parasite-cleanse-drops-pawguard'
+-%}
+<div class="pgmm">
+  <div class="pgmm__head">
+    <span class="pgmm__title">Menu</span>
+    <button type="button" class="pgmm__x" aria-label="{{ 'actions.close' | t }}" on:click="/close">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="pgmm__card pgmm__card--search">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="pgmm__search">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="search" name="q" placeholder="Search products" aria-label="Search products">
+    </form>
+  </div>
+
+  {%- if now_s < sale_end -%}
+    <a class="pgmm__sale" href="{{ product_url }}" data-pg-sale-only>
+      <span class="pgmm__sale-b">
+        <span class="pgmm__live"><i></i>Live now</span>
+        <span class="pgmm__sale-t">Cyber Week sale</span>
+        <span class="pgmm__sale-s">Up to 53% off our bestseller</span>
+      </span>
+      <span class="pgmm__sale-img">
+        {{ images['pawguard-hero-desktop.jpg'] | image_url: width: 500 | image_tag: loading: 'lazy', alt: '', sizes: '160px' }}
+        <span class="pgmm__go" aria-hidden="true">→</span>
+      </span>
+    </a>
+  {%- endif -%}
+
+  <div class="pgmm__card">
+    <h2 class="pgmm__h">Shop</h2>
+    <a class="pgmm__promo" href="/pages/gut-check">
+      <span class="pgmm__promo-b">
+        <span class="pgmm__promo-t">Not sure where to start?</span>
+        <span class="pgmm__promo-s">Take the free 60-second Gut Check.</span>
+      </span>
+      <span class="pgmm__promo-img">
+        {{ images['pawguard-kitchen-dog-lap.jpg'] | image_url: width: 500 | image_tag: loading: 'lazy', alt: '', sizes: '160px' }}
+        <span class="pgmm__go pgmm__go--light" aria-hidden="true">→</span>
+      </span>
+    </a>
+    <ul class="pgmm__list" role="list">
+      <li>
+        <a href="{{ product_url }}">
+          <span class="pgmm__thumb">{{ images['pawguard-parasite-cleanse-drops-1-bottle.jpg'] | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}</span>
+          <span class="pgmm__lt">Gut &amp; parasite</span>
+          <span class="pgmm__chev" aria-hidden="true">›</span>
+        </a>
+      </li>
+    </ul>
+    <a class="pgmm__all" href="{{ routes.all_products_collection_url }}">Shop all products</a>
+  </div>
+
+  <div class="pgmm__card">
+    <h2 class="pgmm__h">Help</h2>
+    <ul class="pgmm__help" role="list">
+      <li><a href="https://shopify.com/99585032520/account/orders">Track your order</a></li>
+      <li><a href="/pages/faq">FAQ</a></li>
+      <li><a href="/pages/contact">Contact us</a></li>
+      <li><a href="/pages/about">About PawGuard</a></li>
+    </ul>
+  </div>
+
+  <p class="pgmm__trust"><span class="pgmm__stars" aria-hidden="true">★★★★½</span>Loved by 35,000+ dog parents · 90-day money-back guarantee</p>
+</div>
+
+<style>
+  .menu-drawer:has(.pgmm){width:100vw;max-width:100vw;background:#f5efe6;padding:0}
+  .pgmm{--g:#1f5c3f;--gd:#173f2d;--ink:#1d2b24;--mut:#5d6b64;--line:#ece6dc;color:var(--ink);padding:0 12px 28px;font-size:16px;font-family:inherit;min-height:100%}
+  .pgmm *{box-sizing:border-box}
+  .pgmm a{color:inherit;text-decoration:none}
+  .pgmm__head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;height:56px;margin:0 -12px 10px;background:#fff;border-bottom:1px solid var(--line)}
+  .pgmm__title{font-weight:700;font-size:17px}
+  .pgmm__x{position:absolute;right:10px;top:8px;width:40px;height:40px;border:0;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .pgmm__card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px}
+  .pgmm__card--search{padding:12px}
+  .pgmm__search{display:flex;align-items:center;gap:10px;background:#f5efe6;border:1px solid #e6dccb;border-radius:999px;padding:0 16px;height:46px;color:var(--mut)}
+  .pgmm__search input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:0;padding:0}
+  .pgmm__sale{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:18px;overflow:hidden;background:#13281f;color:#fff!important;margin-bottom:12px;min-height:128px}
+  .pgmm__sale[hidden]{display:none}
+  .pgmm__sale-b{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:16px}
+  .pgmm__live{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#cfe9da}
+  .pgmm__live i{width:7px;height:7px;border-radius:50%;background:#7fd3a4;box-shadow:0 0 0 3px rgba(127,211,164,.25)}
+  .pgmm__sale-t{font-size:22px;font-weight:800;line-height:1.15}
+  .pgmm__sale-s{font-size:14px;opacity:.85}
+  .pgmm__sale-img,.pgmm__promo-img{position:relative;display:block}
+  .pgmm__sale-img img,.pgmm__promo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pgmm__go{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:#cfe9da;color:var(--gd);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+  .pgmm__go--light{background:#fff}
+  .pgmm__h{font-size:26px;line-height:1.1;font-weight:800;letter-spacing:-.01em;margin:4px 4px 14px;color:var(--ink)}
+  .pgmm__promo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:14px;overflow:hidden;background:var(--g);color:#fff!important;min-height:170px;margin-bottom:6px}
+  .pgmm__promo-b{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px}
+  .pgmm__promo-t{font-size:21px;font-weight:800;line-height:1.15}
+  .pgmm__promo-s{font-size:14px;opacity:.9;line-height:1.4}
+  .pgmm__list,.pgmm__help{list-style:none;margin:0;padding:0}
+  .pgmm__list li a{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line)}
+  .pgmm__thumb{flex:0 0 52px;height:52px;border-radius:12px;overflow:hidden;background:#e7efe9}
+  .pgmm__thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .pgmm__lt{flex:1;font-size:17px;font-weight:600}
+  .pgmm__chev{font-size:24px;color:var(--mut);line-height:1}
+  .pgmm__all{display:flex;align-items:center;justify-content:center;height:52px;margin-top:16px;border-radius:999px;background:var(--g);color:#fff!important;font-weight:700;font-size:16px}
+  .pgmm__help li a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);font-size:17px}
+  .pgmm__help li:last-child a{border-bottom:0}
+  .pgmm__trust{text-align:center;font-size:13px;color:var(--mut);margin:16px 8px 0}
+  .pgmm__stars{display:block;color:#e0a526;letter-spacing:3px;font-size:16px;margin-bottom:4px}
+</style>

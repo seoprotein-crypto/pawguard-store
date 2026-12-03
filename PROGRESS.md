@@ -169,3 +169,7 @@ No mutations to the store have been made.
 - 2026-12-02 | Test (Playwright, working copy 12) | offer box red, bar 1% (real), "Ends Sunday midnight ET", countdown red; home button "Shop Cyber Week deals" -> /products/parasite-cleanse-drops-pawguard; 0 JS errors
 - 2026-12-02 | Owner | sale actually started 19 Nov 12:00 -> start_utc 2026-11-19T17:00:00Z (12:00 New York, EST)
 - 2026-12-02 | theme_bash + theme_commit a259c2a8 | working copy 12 193515422024 | header-group pg_sale start_utc 2026-11-19T17:00:00Z | Playwright: bar 76% "of the sale time is gone", countdown 4d 05:42
+- 2026-12-03 | Owner | published "PawGuard – working copy 12" (193515422024) -> MAIN. Asked for competitor-style mobile menu: Cyber Week mini banner (my hero image), Gut Check banner (another upload), skip products I don't have, Help links
+- 2026-12-03 | Shopify MCP | themeDuplicate live -> "PawGuard – working copy 13" gid://shopify/OnlineStoreTheme/193568768328 | OK
+- 2026-12-03 | theme_bash + theme_commit f3a9980a | working copy 13 | new snippets/pg-mobile-menu.liquid; snippets/header-drawer.liquid +2 lines (render pg-mobile-menu for mobile-drawer, else original) | snippet MD5 85ece166 identical to repo; notes in theme/notes/mobile-menu.md
+- 2026-12-03 | Test (Playwright, working copy 13) | mobile: full-width menu, sale banner shown, 8 links correct, 3 images load, X closes, search -> /search?q=drops; desktop unaffected (no .pgmm); 0 JS errors
