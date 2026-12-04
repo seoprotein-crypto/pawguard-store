@@ -4,9 +4,20 @@
 {%- endcomment -%}
 {%- liquid
   assign p = section.settings.product
-  assign cta_url = p.url | default: '/products/parasite-cleanse-drops'
+  assign cta_url = p.url | default: '/products/parasite-cleanse-drops-pawguard'
   if section.settings.cta_url != blank
     assign cta_url = section.settings.cta_url
+  endif
+  assign journal = section.settings.journal_layout
+  assign body_html = page.content
+  assign lead = ''
+  if journal
+    assign lead_parts = page.content | split: '<p class="pgadv-lead">'
+    if lead_parts.size > 1
+      assign lead = lead_parts[1] | split: '</p>' | first
+      assign lead_rest = lead_parts[1] | remove_first: lead | remove_first: '</p>'
+      assign body_html = lead_parts[0] | append: lead_rest
+    endif
   endif
 -%}
 <style>
@@ -80,6 +91,18 @@
   .pgadv-foot nav{margin-bottom:14px;font-size:13px}
   .pgadv-foot p{margin:0 0 10px}
   .pgadv-sticky{display:none}
+  .pgadv-mast{background:#2b2b2b;text-align:center;padding:14px 16px}
+  .pgadv-mast a{color:#fff!important;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:.14em;text-transform:uppercase}
+  .pgadv-grid--single{grid-template-columns:minmax(0,1fr);max-width:740px;padding-top:36px}
+  .pgadv--journal{background:#f7f6f3}
+  .pgadv--journal h1{font-size:clamp(26px,3vw,32px);line-height:1.25;letter-spacing:-.01em;color:#1a1a1a;margin:0 0 20px}
+  .pgadv--journal .pgadv-label{margin-bottom:12px}
+  .pgadv-sub{font-size:17px;line-height:1.65;color:#333;margin:0 0 16px}
+  .pgadv-byj{font-weight:700;color:#444;font-size:16px;margin:0 0 4px}
+  .pgadv-pub{color:#555;font-size:16px;margin:0 0 34px}
+  .pgadv--journal .pgadv-body{color:#222}
+  .pgadv--journal .pgadv-body h2{color:#1a1a1a}
+  .pgadv--journal .pgadv-body video{width:100%;border-radius:8px}
   @media (max-width:989px){
     .pgadv{font-size:16px}
     .pgadv-grid{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:20px}
@@ -124,7 +147,10 @@
   </div>
 {%- endcapture -%}
 
-<div class="pgadv">
+<div class="pgadv{% if journal %} pgadv--journal{% endif %}">
+  {%- if journal -%}
+  <header class="pgadv-mast"><a href="{{ routes.root_url }}">{{ section.settings.masthead | default: shop.name }}</a></header>
+  {%- else -%}
   <header class="pgadv-top">
     <div class="pgadv-top__in">
       <a class="pgadv-top__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
@@ -136,23 +162,30 @@
       <a class="pgadv-btn" href="{{ cta_url }}">{{ section.settings.top_cta }}</a>
     </div>
   </header>
+  {%- endif -%}
 
-  {%- if section.settings.update_text != blank -%}
+  {%- if section.settings.update_text != blank and journal == false -%}
     <div class="pgadv-update"><p>{{ section.settings.update_text }} <a href="{{ cta_url }}"><strong>{{ section.settings.update_link }}</strong></a></p></div>
   {%- endif -%}
 
-  <div class="pgadv-grid">
+  <div class="pgadv-grid{% if journal %} pgadv-grid--single{% endif %}">
     <main class="pgadv-main">
       {%- if section.settings.label != blank -%}<p class="pgadv-label">{{ section.settings.label }}</p>{%- endif -%}
       <h1>{{ page.title }}</h1>
+      {%- if journal -%}
+      {%- if lead != blank -%}<p class="pgadv-sub">{{ lead }}</p>{%- endif -%}
+      <p class="pgadv-byj">— {{ section.settings.byline_prefix }} {{ vet_name }}{% if section.settings.vet_title != blank %}, {{ section.settings.vet_title }}{% endif %}</p>
+      <p class="pgadv-pub">Published: {{ page.published_at | default: page.created_at | date: '%B %-d, %Y' }}</p>
+      {%- else -%}
       <div class="pgadv-by">
         <span class="pgadv-by__ph">
           {%- if section.settings.vet_image != blank -%}{{ section.settings.vet_image | image_url: width: 120 | image_tag: alt: '' }}{%- else -%}✚{%- endif -%}
         </span>
         <span>{{ section.settings.byline_prefix }} <strong>{{ vet_name }}</strong>{% if section.settings.vet_title != blank %} · {{ section.settings.vet_title }}{% endif %}<br>Updated on {{ page.updated_at | default: 'now' | date: '%m/%d/%Y' }}</span>
       </div>
+      {%- endif -%}
 
-      <div class="pgadv-body">{{ page.content }}</div>
+      <div class="pgadv-body">{{ body_html }}</div>
 
       <div class="pgadv-offer" id="offer">
         {%- if section.settings.offer_heading != blank -%}<h2>{{ section.settings.offer_heading }}</h2>{%- endif -%}
@@ -193,7 +226,7 @@
       {%- endif -%}
     </main>
 
-    <aside class="pgadv-side">{{ product_card }}</aside>
+    {%- unless journal -%}<aside class="pgadv-side">{{ product_card }}</aside>{%- endunless -%}
   </div>
 
   <footer class="pgadv-foot">
@@ -204,7 +237,7 @@
     </div>
   </footer>
 
-  <div class="pgadv-sticky"><a class="pgadv-btn pgadv-btn--block" href="{{ cta_url }}">{{ section.settings.cta_label }}</a></div>
+  {%- unless journal -%}<div class="pgadv-sticky"><a class="pgadv-btn pgadv-btn--block" href="{{ cta_url }}">{{ section.settings.cta_label }}</a></div>{%- endunless -%}
 </div>
 
 {% schema %}
@@ -212,6 +245,8 @@
   "name": "PawGuard advertorial",
   "settings": [
     { "type": "header", "content": "Top" },
+    { "type": "checkbox", "id": "journal_layout", "label": "Journal layout (masthead, no sidebar)", "default": false },
+    { "type": "text", "id": "masthead", "label": "Masthead text (journal layout)", "default": "The PawGuard Journal" },
     { "type": "image_picker", "id": "logo", "label": "Logo" },
     { "type": "text", "id": "top_note", "label": "Top bar note", "default": "90-day money-back guarantee" },
     { "type": "text", "id": "top_cta", "label": "Top bar button", "default": "Check availability" },
